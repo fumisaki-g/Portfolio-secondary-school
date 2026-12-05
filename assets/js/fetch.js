@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             activityContainer.innerHTML = activityData.map(item => `
                 <div class="skill-bar-box activity-item">
                     <div class="skill-info">
-                        <span class="tag" style="background-color: #ecfdf5; color: ${item.color_tag || '#0229c7'};">${item.tag}</span>
+                        <span class="tag" style="background-color: #eaf4ed; color: ${item.color_tag || '#006b3f'};">${item.tag}</span>
                         <span class="skill-percentage">${item.day}</span>
                     </div>
                     <h4>${item.title}</h4>

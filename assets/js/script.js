@@ -699,3 +699,95 @@ function updateCountdown() {
 const countdown = setInterval(updateCountdown, 1000);
 
 updateCountdown();
+
+// Website update deadline popup
+const updateDeadlineOverlay = document.getElementById('update-deadline-overlay');
+const updateDeadlineCloseButton = document.getElementById('update-deadline-close');
+const updateDeadlineStatus = document.getElementById('update-deadline-status');
+const updateDeadlineTarget = new Date('2027-03-30T23:59:59+07:00').getTime();
+const updateDeadlineParts = {
+    days: document.getElementById('update-deadline-days'),
+    hours: document.getElementById('update-deadline-hours'),
+    minutes: document.getElementById('update-deadline-minutes'),
+    seconds: document.getElementById('update-deadline-seconds')
+};
+let updateDeadlineTimer = null;
+let updateDeadlinePreviousFocus = null;
+
+function updateWebsiteDeadlineCountdown() {
+    const remainingMilliseconds = updateDeadlineTarget - Date.now();
+    const remainingSeconds = Math.max(0, Math.floor(remainingMilliseconds / 1000));
+
+    updateDeadlineParts.days.textContent = String(Math.floor(remainingSeconds / 86400)).padStart(2, '0');
+    updateDeadlineParts.hours.textContent = String(Math.floor((remainingSeconds % 86400) / 3600)).padStart(2, '0');
+    updateDeadlineParts.minutes.textContent = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
+    updateDeadlineParts.seconds.textContent = String(remainingSeconds % 60).padStart(2, '0');
+
+    if (remainingMilliseconds <= 0) {
+        updateDeadlineStatus.textContent = 'ถึงกำหนดสิ้นสุดการอัปเดตเว็บไซต์แล้ว';
+        if (updateDeadlineTimer !== null) {
+            window.clearInterval(updateDeadlineTimer);
+            updateDeadlineTimer = null;
+        }
+    }
+}
+
+function openWebsiteDeadlinePopup() {
+    updateDeadlinePreviousFocus = document.activeElement;
+    updateDeadlineOverlay.classList.add('is-open');
+    updateDeadlineOverlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('update-deadline-open');
+    updateDeadlineCloseButton.focus();
+}
+
+function closeWebsiteDeadlinePopup() {
+    updateDeadlineOverlay.classList.remove('is-open');
+    updateDeadlineOverlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('update-deadline-open');
+
+    if (updateDeadlinePreviousFocus && updateDeadlinePreviousFocus !== document.body) {
+        updateDeadlinePreviousFocus.focus();
+    }
+}
+
+updateWebsiteDeadlineCountdown();
+if (updateDeadlineTarget > Date.now()) {
+    updateDeadlineTimer = window.setInterval(updateWebsiteDeadlineCountdown, 1000);
+}
+
+updateDeadlineCloseButton.addEventListener('click', closeWebsiteDeadlinePopup);
+updateDeadlineOverlay.addEventListener('click', event => {
+    if (event.target === updateDeadlineOverlay) {
+        closeWebsiteDeadlinePopup();
+    }
+});
+document.addEventListener('keydown', event => {
+    if (!updateDeadlineOverlay.classList.contains('is-open')) {
+        return;
+    }
+
+    if (event.key === 'Escape') {
+        closeWebsiteDeadlinePopup();
+        return;
+    }
+
+    if (event.key === 'Tab') {
+        const focusableElements = updateDeadlineOverlay.querySelectorAll(
+            'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (!updateDeadlineOverlay.contains(document.activeElement)) {
+            event.preventDefault();
+            firstElement.focus();
+        } else if (event.shiftKey && document.activeElement === firstElement) {
+            event.preventDefault();
+            lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+            event.preventDefault();
+            firstElement.focus();
+        }
+    }
+});
+window.addEventListener('pageshow', openWebsiteDeadlinePopup);
