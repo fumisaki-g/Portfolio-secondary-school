@@ -110,7 +110,7 @@ function closePopup2() {
 openpopup2.addEventListener('click', openPopup2);
 closepopup2.addEventListener('click', closePopup2);
 
-const openpopup3 = document.getElementById ('open-popup-certificate-3');
+const openpopup3 = document.getElementById('open-popup-certificate-3');
 const closepopup3 = document.getElementById('close-popup-certificate-3');
 const backgroundpopup3 = document.getElementById('background-popup-certificate-3');
 
@@ -191,7 +191,7 @@ const backgroundpopups1 = document.getElementById('background-popup-certificate-
 
 function openPopups1() {
     backgroundpopups1.style.display = "flex";
-}   
+}
 function closePopups1() {
     backgroundpopups1.style.display = "none";
 }
@@ -487,7 +487,7 @@ const certificateFilters = document.querySelectorAll('.filter-btn, .filter-year-
 certificateFilters.forEach(button => {
     button.addEventListener('click', () => {
         const filterValue = button.getAttribute('data-filter') || button.textContent.trim().toLowerCase().replace(/\s+/g, '');
-        if (filterValue.includes('2569') || filterValue.includes('2568') || filterValue.includes('2567') ) {
+        if (filterValue.includes('2569') || filterValue.includes('2568') || filterValue.includes('2567')) {
             filtercards('all');
             return;
         }
@@ -624,7 +624,7 @@ function shouldShowPageLoading(link) {
 }
 
 document.querySelectorAll('a[href]').forEach(link => {
-    link.addEventListener('click', function() {
+    link.addEventListener('click', function () {
         if (shouldShowPageLoading(this)) {
             setLoadingOverlay(true);
         } else {
@@ -634,15 +634,15 @@ document.querySelectorAll('a[href]').forEach(link => {
 });
 
 
-window.addEventListener('pageshow', function(event) {
-  
+window.addEventListener('pageshow', function (event) {
+
     if (event.persisted) {
         setLoadingOverlay(false);
     }
 });
 
 
-window.addEventListener('load', function() {
+window.addEventListener('load', function () {
     setLoadingOverlay(false);
 });
 
@@ -656,7 +656,7 @@ window.addEventListener('load', function() {
 
 // timeline
 // กำหนดวันและเวลาที่ต้องการให้นับถอยหลัง
-const targetDate = new Date("2027-01-11T17:30:00").getTime();
+const targetDate = new Date("2027-01-12T17:30:00").getTime();
 
 
 function updateCountdown() {
@@ -664,15 +664,15 @@ function updateCountdown() {
     const distance = targetDate - now;
     const days = Math.floor(distance / (1000 * 60 * 60 * 24));
     const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) 
+        (distance % (1000 * 60 * 60 * 24))
         / (1000 * 60 * 60)
     );
     const minutes = Math.floor(
-        (distance % (1000 * 60 * 60)) 
+        (distance % (1000 * 60 * 60))
         / (1000 * 60)
     );
     const seconds = Math.floor(
-        (distance % (1000 * 60)) 
+        (distance % (1000 * 60))
         / 1000
     );
 
